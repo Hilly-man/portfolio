@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, FileText, MapPin } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { profile } from "@/data/profile";
 import { getContactChannels } from "@/components/ui/SocialLinks";
 
@@ -80,12 +81,13 @@ export function Hero() {
               Explore My Work
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
             </a>
-            <a
-              href="#contact"
+            <Link
+              href="/resume"
               className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-sm font-medium transition-colors duration-300 hover:border-fg hover:bg-fg hover:text-bg"
             >
-              Let&apos;s Connect
-            </a>
+              <FileText size={16} aria-hidden="true" />
+              View Resume
+            </Link>
           </motion.div>
 
           <motion.div variants={rise} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
