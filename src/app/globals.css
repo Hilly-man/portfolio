@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark"> (default) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------ */
+:root {
+  /* Light theme — warm paper */
+  --bg: #f4f3ee;
+  --bg-elevated: #fbfaf6;
+  --surface: #ebe9e1;
+  --fg: #141513;
+  --fg-muted: #55584f;
+  --fg-subtle: #7d8076;
+  --line: rgb(20 21 19 / 0.1);
+  --line-strong: rgb(20 21 19 / 0.2);
+  --accent: #b8e62e; /* fills */
+  --accent-ink: #3d6200; /* text / icons on background */
+  --accent-contrast: #141513; /* text on accent fills */
+  --accent-glow: rgb(184 230 46 / 0.35);
+  --navy-glow: rgb(37 72 130 / 0.18);
+  --grid: rgb(20 21 19 / 0.05);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a0b0a;
+  --bg-elevated: #111311;
+  --surface: #161916;
+  --fg: #edece6;
+  --fg-muted: #a3a59d;
+  --fg-subtle: #6f726a;
+  --line: rgb(237 236 230 / 0.08);
+  --line-strong: rgb(237 236 230 / 0.16);
+  --accent: #c8f53b;
+  --accent-ink: #c8f53b;
+  --accent-contrast: #0a0b0a;
+  --accent-glow: rgb(200 245 59 / 0.16);
+  --navy-glow: rgb(46 84 150 / 0.35);
+  --grid: rgb(237 236 230 / 0.035);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-contrast: var(--accent-contrast);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    /* Guard against sideways scrolling on phones; clip (not hidden) keeps sticky headers working. */
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+  @media (width >= 64rem) { padding-inline: 3rem; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+@utility text-display {
+  font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@utility text-heading {
+  font-size: clamp(2.1rem, 4.6vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@utility noise {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/* Markdown article body */
+.prose-article {
+  color: var(--fg-muted);
+  font-size: 1.075rem;
+  line-height: 1.8;
+}
+.prose-article > * + * { margin-top: 1.25em; }
+.prose-article h2 {
+  color: var(--fg);
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-top: 2.2em;
+  font-weight: 500;
+}
+.prose-article h3 {
+  color: var(--fg);
+  font-size: 1.25rem;
+  margin-top: 1.8em;
+  font-weight: 500;
+}
+.prose-article strong { color: var(--fg); font-weight: 600; }
+.prose-article a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-article ul { list-style: disc; padding-left: 1.25em; }
+.prose-article ol { list-style: decimal; padding-left: 1.25em; }
+.prose-article li + li { margin-top: 0.4em; }
+.prose-article blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1.25em;
+  color: var(--fg);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-style: italic;
+}
+.prose-article code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.prose-article pre {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.1em 1.25em;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+.prose-article pre code { background: none; border: 0; padding: 0; }
+
+/* Printing (resume page): A4, white paper, document only */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      color: #6b6e64;
+    }
+  }
+  .resume-sheet h2,
+  .resume-sheet h3 {
+    break-after: avoid;
+  }
+  .resume-sheet li {
+    break-inside: avoid;
+  }
+  html,
+  html.dark {
+    color-scheme: light !important;
+    background: #fff !important;
+    /* rem-based sizes scale down so a resume fits on one A4 page */
+    font-size: 12.5px;
+  }
+  body {
+    background: #fff !important;
+  }
+}
