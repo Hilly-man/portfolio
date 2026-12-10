@@ -15,8 +15,8 @@ export async function Footer({ onHome = true }: { onHome?: boolean }) {
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-4">
-              <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-line-strong ring-offset-2 ring-offset-bg">
-                <Image src={profile.avatar.src} alt={profile.avatar.alt} fill sizes="56px" className="object-cover" />
+              <span className="relative block h-14 w-14 shrink-0">
+                <Image src={profile.avatar.src} alt={profile.avatar.alt} fill sizes="56px" className="object-contain" />
               </span>
               <div>
                 <p className="text-lg font-medium tracking-tight">{profile.name}</p>

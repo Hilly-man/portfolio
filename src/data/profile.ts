@@ -58,7 +58,7 @@ export const profile: Profile = {
     height: 1100,
   },
   avatar: {
-    src: "/images/hilkiah-edem-avatar.png",
+    src: "/images/logo.png",
     alt: "Hilkiah Edem",
   },
 

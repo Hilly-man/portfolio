@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { profile } from "@/data/profile";
 import type { Project } from "@/types";
 import { statusTone } from "./utils";
-import { ogSize } from "./og-image";
+import { loadOgFonts, OgBackdrop, loadOgLogo, OgLogo, ogSize } from "./og-image";
 
 /**
  * Social preview card for a project case study: title, domain, status and,
@@ -20,6 +20,7 @@ export async function renderProjectOgImage(project: Project) {
     if (existsSync(file)) shot = `data:image/jpeg;base64,${(await readFile(file)).toString("base64")}`;
   }
   const live = statusTone(project.status) === "live";
+  const [fonts, logo] = await Promise.all([loadOgFonts(), loadOgLogo()]);
 
   return new ImageResponse(
     (
@@ -30,22 +31,11 @@ export async function renderProjectOgImage(project: Project) {
           display: "flex",
           background: "#0a0b0a",
           color: "#edece6",
-          fontFamily: "sans-serif",
+          fontFamily: "Geist",
           position: "relative",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            left: -160,
-            bottom: -220,
-            width: 700,
-            height: 700,
-            borderRadius: 9999,
-            background: "radial-gradient(circle, rgba(46,84,150,0.45), rgba(10,11,10,0) 65%)",
-            display: "flex",
-          }}
-        />
+        <OgBackdrop />
         <div
           style={{
             display: "flex",
@@ -57,7 +47,7 @@ export async function renderProjectOgImage(project: Project) {
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div style={{ width: 36, height: 2, background: "#c8f53b", display: "flex" }} />
-            <div style={{ fontSize: 18, letterSpacing: 3, textTransform: "uppercase", color: "#a3a59d" }}>
+            <div style={{ fontFamily: "Geist Mono", fontSize: 17, letterSpacing: 3.4, textTransform: "uppercase", color: "#a3a59d" }}>
               {project.domain}
             </div>
           </div>
@@ -72,8 +62,9 @@ export async function renderProjectOgImage(project: Project) {
                 color: live ? "#c8f53b" : "#edece6",
                 borderRadius: 9999,
                 padding: "6px 16px",
-                fontSize: 18,
-                letterSpacing: 2,
+                fontFamily: "Geist Mono",
+                fontSize: 16,
+                letterSpacing: 2.4,
                 textTransform: "uppercase",
               }}
             >
@@ -100,12 +91,14 @@ export async function renderProjectOgImage(project: Project) {
             >
               {project.title}
             </div>
-            <div style={{ fontSize: 24, marginTop: 20, color: "#a3a59d", lineHeight: 1.35 }}>
+            <div style={{ display: "flex", fontSize: 24, marginTop: 20, color: "#a3a59d", lineHeight: 1.35, maxWidth: 860 }}>
               {project.summary.length > 120 ? `${project.summary.slice(0, 117).replace(/\s+\S*$/, "")}…` : project.summary}
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 22, color: "#a3a59d" }}>
-            {profile.name} · Case study
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 21, color: "#a3a59d" }}>
+            <OgLogo src={logo} size={44} />
+            <span style={{ color: "#edece6", fontWeight: 600 }}>{profile.name}</span>
+            <span>· Case study</span>
           </div>
         </div>
         {shot ? (
@@ -120,12 +113,13 @@ export async function renderProjectOgImage(project: Project) {
                 borderRadius: 18,
                 border: "1px solid rgba(237,236,230,0.18)",
                 objectFit: "cover",
+                boxShadow: "0 40px 120px -30px rgba(46,84,150,0.9)",
               }}
             />
           </div>
         ) : null}
       </div>
     ),
-    ogSize,
+    { ...ogSize, fonts },
   );
 }

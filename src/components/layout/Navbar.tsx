@@ -77,8 +77,8 @@ export function Navbar({ variant = "home" }: NavbarProps) {
           aria-label={`${profile.name} — home`}
           onClick={() => setOpen(false)}
         >
-          <span className="relative block h-9 w-9 overflow-hidden rounded-full ring-1 ring-line-strong transition-[box-shadow] duration-300 group-hover:ring-accent-ink">
-            <Image src={profile.avatar.src} alt="" fill sizes="36px" className="object-cover" />
+          <span className="relative block h-10 w-10 transition-transform duration-300 group-hover:scale-105">
+            <Image src={profile.avatar.src} alt="" fill sizes="40px" className="object-contain" />
           </span>
           <span className="flex flex-col leading-none">
             <span className="whitespace-nowrap text-[0.95rem] font-medium tracking-tight">{profile.name}</span>

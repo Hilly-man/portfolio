@@ -17,7 +17,11 @@ export function personJsonLd() {
     "@id": personId,
     name: profile.name,
     url: site,
-    image: absoluteUrl(site, profile.portrait.src),
+    image: {
+      "@type": "ImageObject",
+      url: absoluteUrl(site, profile.portrait.src),
+      caption: profile.name,
+    },
     jobTitle: profile.role,
     description: profile.seo.description,
     ...(profile.email ? { email: `mailto:${profile.email}` } : {}),
@@ -62,6 +66,7 @@ function websiteJsonLd() {
     name: profile.name,
     description: profile.seo.description,
     inLanguage: "en",
+    image: absoluteUrl(site, "/images/logo-512.png"),
     publisher: { "@id": personId },
   };
 }

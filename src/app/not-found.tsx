@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Monogram } from "@/components/ui/Monogram";
+import Image from "next/image";
+import { profile } from "@/data/profile";
 
 export default function NotFound() {
   return (
     <main id="main" className="container-page flex min-h-dvh flex-col items-start justify-center py-24">
-      <Monogram className="h-12 w-12 text-fg" />
+      <Image src={profile.avatar.src} alt={profile.name} width={64} height={64} className="h-16 w-16" />
       <p className="eyebrow mt-10 text-accent-ink">404</p>
       <h1 className="text-display mt-4 max-w-3xl text-balance">
         This page <em className="font-serif font-normal italic text-accent-ink">didn&apos;t ship.</em>
