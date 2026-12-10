@@ -7,11 +7,14 @@ import type { Profile } from "@/types";
  * `undefined` is hidden across the site, so no dead buttons are rendered.
  * Fill these in and every section (hero, contact, footer, JSON-LD) updates.
  */
+/** Public production domain. Override with NEXT_PUBLIC_SITE_URL (e.g. a custom domain). */
+const PRODUCTION_URL = "https://hilkiahe.vercel.app";
+
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit && !explicit.includes("your-domain.com")) return explicit.replace(/\/$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return `https://${vercel}`;
+  // Any Vercel build (production or preview) canonicalises to the public domain.
+  if (process.env.VERCEL) return PRODUCTION_URL;
   return "http://localhost:3000";
 }
 
