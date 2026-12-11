@@ -193,7 +193,7 @@ export const resumes: ResumeVariant[] = [
       { label: "Infrastructure", items: ["Git", "GitHub", "Render", "Vercel"] },
       { label: "AI", items: ["LLM applications", "Document processing & retrieval", "Workflow automation", "AI agents"] },
       { label: "Delivery", items: ["Technical project management", "Product requirements", "Technical specifications", "Agile delivery"] },
-      { label: "Also", items: ["React", "Next.js", "Tailwind CSS", "React Native"] },
+      { label: "Also", items: ["React", "Next.js", "Tailwind CSS", "React Native", "Flutter"] },
     ],
     experience: [hexonSolutions("backend"), hexonGadgets("backend"), independent("backend")],
     projects: [
@@ -243,7 +243,7 @@ export const resumes: ResumeVariant[] = [
       { label: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Server-side rendering", "Responsive UI"] },
       { label: "Backend", items: ["FastAPI", "Node.js", "REST APIs", "Authentication & authorization", "Role-based access control"] },
       { label: "Data", items: ["PostgreSQL", "Redis", "Database design"] },
-      { label: "Mobile", items: ["React Native"] },
+      { label: "Mobile", items: ["React Native", "Flutter"] },
       { label: "Integrations", items: ["Paystack", "Monnify", "Webhooks", "Third-party APIs"] },
       { label: "Infrastructure", items: ["Git", "GitHub", "Vercel", "Render"] },
       { label: "Delivery", items: ["Technical project management", "Product requirements", "Agile delivery", "Technical documentation", "Product strategy"] },

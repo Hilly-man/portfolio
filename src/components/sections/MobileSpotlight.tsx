@@ -10,7 +10,7 @@ const capabilities = [
   {
     icon: Layers,
     title: "One codebase, two platforms",
-    body: "React Native apps for iOS and Android, sharing components, types and business logic.",
+    body: "React Native and Flutter apps that ship to iOS and Android from a single codebase.",
   },
   {
     icon: Server,
@@ -71,7 +71,7 @@ export function MobileSpotlight() {
             </ul>
 
             <ul className="mt-9 flex flex-wrap gap-2" aria-label="Mobile stack">
-              {["React Native", "TypeScript", "iOS", "Android"].map((name) => (
+              {["React Native", "Flutter", "TypeScript", "iOS", "Android"].map((name) => (
                 <li
                   key={name}
                   className="inline-flex items-center gap-2 rounded-full border border-line bg-bg/60 py-1.5 pl-2.5 pr-3.5 text-[0.82rem]"
@@ -206,6 +206,7 @@ function PhoneMockup() {
         <p className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-fg-subtle">Shared API</p>
         <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium">
           <TechLogo name="React Native" size={13} />
+          <TechLogo name="Flutter" size={13} />
           <span className="text-accent-ink">↔</span>
           <TechLogo name="FastAPI" size={13} />
           Web &amp; mobile
