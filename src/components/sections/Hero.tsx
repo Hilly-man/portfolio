@@ -69,7 +69,7 @@ export function Hero() {
             manager passionate about engineering practical solutions to real-world problems.
           </motion.p>
           <motion.p variants={rise} className="mt-4 max-w-xl leading-relaxed text-fg-muted">
-            From backend systems and web applications to fintech platforms, marketplaces and
+            From backend systems, web and mobile applications to fintech platforms, marketplaces and
             AI-powered products, I enjoy taking ideas from conception to execution.
           </motion.p>
 
@@ -223,7 +223,7 @@ function PortraitFrame() {
       >
         <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-fg-subtle">Focus</p>
         <p className="mt-0.5 text-sm font-medium">
-          Backend <span className="text-accent-ink">·</span> Full-Stack <span className="text-accent-ink">·</span> Project Manager
+          Backend <span className="text-accent-ink">·</span> Web &amp; Mobile <span className="text-accent-ink">·</span> Project Manager
         </p>
       </motion.div>
     </div>

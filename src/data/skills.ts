@@ -26,8 +26,8 @@ export const skillGroups: SkillGroup[] = [
     id: "mobile",
     title: "Mobile",
     icon: "smartphone",
-    description: "Cross-platform mobile apps sharing logic with the web.",
-    items: ["React Native"],
+    description: "Cross-platform iOS and Android apps that share logic and APIs with the web.",
+    items: ["React Native", "iOS", "Android", "Cross-Platform Development", "Mobile API Integration"],
   },
   {
     id: "data-infra",

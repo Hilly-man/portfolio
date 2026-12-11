@@ -8,7 +8,7 @@ const enjoys = [
   "Understanding real-world problems before proposing solutions",
   "Designing backend architectures that stay clear as they grow",
   "Building digital products people actually use",
-  "Working across frontend and backend systems",
+  "Working across backend, web and mobile — one API, every screen",
   "Exploring new technologies — and knowing when not to use them",
   "Leading technical execution from scope to launch",
   "Collaborating with teams and entrepreneurs",
@@ -61,8 +61,8 @@ export function About() {
                 My work sits where engineering meets product. I start with the problem — who is
                 affected, what it costs them, what would actually help — and then design the system
                 that solves it. Most of my time goes into backend architecture, APIs and data
-                models, but I&apos;m comfortable across the stack, from the database to the
-                interface a customer touches.
+                models, but I&apos;m comfortable across the stack, from the database to the web and
+                mobile interfaces a customer touches.
               </p>
               <p>
                 I also manage the delivery side. As CTO and Technical Project Manager at Hexon

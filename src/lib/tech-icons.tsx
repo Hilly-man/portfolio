@@ -12,6 +12,7 @@ import {
   Layers,
   Plug,
   Rocket,
+  Smartphone,
   Sparkles,
   TableProperties,
   Target,
@@ -20,6 +21,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import {
+  siAndroid,
+  siApple,
   siFastapi,
   siGit,
   siGithub,
@@ -59,6 +62,8 @@ export const techIcons: Record<string, TechIcon> = {
   TypeScript: brand(siTypescript),
   React: brand(siReact),
   "React Native": brand(siReact),
+  iOS: brand(siApple),
+  Android: brand(siAndroid),
   "Next.js": brand(siNextdotjs),
   "Tailwind CSS": brand(siTailwindcss),
   PostgreSQL: brand(siPostgresql),
@@ -87,6 +92,8 @@ export const techIcons: Record<string, TechIcon> = {
   "Agile Workflows": glyph(IterationCw),
   "Technical Documentation": glyph(FileText),
   "Product Strategy": glyph(Target),
+  "Cross-Platform Development": glyph(Smartphone),
+  "Mobile API Integration": glyph(Plug),
 };
 
 /** Brand colours too dark to see on the dark theme render in the text colour instead. */

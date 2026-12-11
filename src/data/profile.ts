@@ -27,6 +27,7 @@ export const profile: Profile = {
     "Software Engineer",
     "Backend Engineer",
     "Full-Stack Product Developer",
+    "Mobile App Developer",
     "Technical Project Manager",
     "Technology Entrepreneur",
     "Product Builder",
@@ -68,7 +69,7 @@ export const profile: Profile = {
   seo: {
     title: "Hilkiah Edem | Software Engineer & Project Manager",
     description:
-      "Hilkiah Edem is a software engineer and technical project manager in Lagos, Nigeria — CTO at Hexon Solutions, building live platforms across e-commerce, real estate, fintech and energy with Python, FastAPI, Next.js and TypeScript.",
+      "Hilkiah Edem is a software engineer and technical project manager in Lagos, Nigeria — CTO at Hexon Solutions, building web and mobile products and live platforms across e-commerce, real estate, fintech and energy with Python, FastAPI, Next.js, React Native and TypeScript.",
     keywords: [
       "Hilkiah Edem",
       "Software Engineer",
@@ -76,6 +77,8 @@ export const profile: Profile = {
       "Project Manager",
       "Backend Engineer",
       "Full-Stack Developer",
+      "Mobile App Developer",
+      "React Native Developer",
       "CTO",
       "Hexon Solutions",
       "Python",
