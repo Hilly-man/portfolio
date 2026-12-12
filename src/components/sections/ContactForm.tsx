@@ -79,6 +79,14 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail?: string }) {
         });
         return;
       }
+      if (data && data.code === "rate_limited") {
+        setStatus({
+          kind: "error",
+          tone: "info",
+          message: "You've sent a few messages in a short time. Please wait a few minutes and try again.",
+        });
+        return;
+      }
       throw new Error("send_failed");
     } catch {
       setStatus({

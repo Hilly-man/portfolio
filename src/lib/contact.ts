@@ -21,12 +21,15 @@ export const contactLimits = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/** Trimmed string value, or "" for anything that isn't a string (e.g. tampered JSON). */
+const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
 export function validateContact(input: Partial<ContactPayload>): ContactErrors {
   const errors: ContactErrors = {};
-  const name = input.name?.trim() ?? "";
-  const email = input.email?.trim() ?? "";
-  const subject = input.subject?.trim() ?? "";
-  const message = input.message?.trim() ?? "";
+  const name = text(input.name);
+  const email = text(input.email);
+  const subject = text(input.subject);
+  const message = text(input.message);
 
   if (!name) errors.name = "Please tell me your name.";
   else if (name.length > contactLimits.name) errors.name = "That name is a little long.";
@@ -50,4 +53,4 @@ export function validateContact(input: Partial<ContactPayload>): ContactErrors {
 export type ContactResponse =
   | { ok: true }
   | { ok: false; code: "invalid"; errors: ContactErrors }
-  | { ok: false; code: "not_configured" | "send_failed" | "bad_request" };
+  | { ok: false; code: "not_configured" | "send_failed" | "bad_request" | "rate_limited" };
